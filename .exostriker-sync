@@ -1,19 +1,23 @@
 {
   "upstream_repo": "https://github.com/3fon3fonov/exostriker",
-  "documented_commit": "8de245f0ae37a82c7d8af9d76b9e3dd4dc03cc81",
-  "documented_version": "0.97.5",
+  "documented_commit": "a34ab22e1c3825b9d497ba431bf5fdc0828bf622",
+  "documented_version": "0.98.0",
   "manual_repo": "https://github.com/3fon3fonov/exostriker-manual",
   "documented_manual_commit": "e28df8db49d37b70518f15e4d8a72f1ff35c0f26",
-  "last_sync": "2026-11-23",
+  "last_sync": "2026-11-30",
   "pending_pages": [],
   "notes": "source/ is the developer's manual (docs/source at documented_manual_commit) plus the pages in local_edits, which are our own additions for code changes not yet in his manual. When he changes a page in local_edits, merge by hand; when his manual covers our addition, drop it from local_edits.",
   "local_edits": {
     "source/qso-mode.rst": "QSO mode: GP labels show mag instead of m/s (exostriker/lib/qso.py, 0.97.1)",
-    "source/timing-astrometry.rst": "TTVs/Transit Depths/Transit Durations; Astrometric parametrisation (Standard/Cartesian), Abs. Radial Velocity (exostriker/lib/UI/es.ui, 0.97.5)",
-    "source/gui.rst": "Phased RV plots: period slider ±10%, 0.1-day steps (exostriker/lib/UI/rv_phase_options.ui, 0.97.5)",
+    "source/timing-astrometry.rst": "TTVs/Transit Depths/Transit Durations; Astrometric parametrisation (Standard/Cartesian), Abs. Radial Velocity (exostriker/lib/UI/es.ui, 0.97.5); 0.98.0: Relative / Imaging tab, sep_pa format + 6th correlation column, Imaging-only parallax, new Abs. RV tooltip, astrometry plot options, native joint fit includes relative astrometry (es.ui, help_content.py, relative_astrometry.py, native_joint_fit.py, commits a5de77c/aa0e8b8/a34ab22)",
+    "source/gui.rst": "Phased RV plots: period slider ±10%, 0.1-day steps (exostriker/lib/UI/rv_phase_options.ui, 0.97.5); 0.98.0: Run orb. evol independent simulation / Stop simulation + todo, Relative / Imaging, native fit relative astrometry (gui.py:10866-10896, native_joint_fit.py, a34ab22)",
     "source/tab-tools.rst": "xterm README button and install commands (exostriker/lib/UI/xterm_readme.ui, 0.97.5)",
-    "source/tab-plots.rst": "TTV → TDVs renamed Transit Depths; todo for Transit Durations (es.ui, 0.97.5)",
+    "source/tab-plots.rst": "TTV → TDVs renamed Transit Depths; todo for Transit Durations (es.ui, 0.97.5); 0.98.0: Astr. img. (with o-c) renamed Astr. img. (es.ui:1261, a34ab22)",
     "source/conf.py": "extensions = ['sphinx.ext.todo'] so .. todo:: notes build under -W (0.97.5)",
-    "source/helper-windows.rst": "Cornerplots: stellar inputs for derived mass/semimajor axis/radius (exostriker/lib/UI/cornerplot_stellar_options.ui, 0.97.5 commit 8de245f)"
+    "source/helper-windows.rst": "Cornerplots: stellar inputs for derived mass/semimajor axis/radius (exostriker/lib/UI/cornerplot_stellar_options.ui, 0.97.5 commit 8de245f)",
+    "source/stability.rst": "Run orb. evol independent simulation, Stop simulation + todo on main-window Stop (gui.py:10866-10896, 0.98.0 commit a34ab22)",
+    "source/api.rst": "add_ast_dataset planet=1 default; relative astrometry sep_pa format (RV_mod/__init__.py:5614, relative_astrometry.py, 0.98.0 commit a34ab22)",
+    "source/tab-appearance.rst": "Plot opt. → Astr. renamed Astrometry (es.ui:80654, 0.97.6 commit a5de77c)",
+    "source/tab-data.rst": "Astrometry → Imaging (under construction) renamed Relative / Imaging (es.ui:127593, 0.98.0 commit a34ab22)"
   }
 }

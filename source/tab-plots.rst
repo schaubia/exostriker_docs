@@ -221,11 +221,11 @@ Astrometry → Astr. Hipp/Gaia
 
 .. _gui-tab-tab_190:
 
-Astrometry → Astr. img. (with o-c)
-----------------------------------
+Astrometry → Astr. img.
+-----------------------
 
 .. figure:: images/current/tabs/tab_190.png
-   :alt: Empty GUI placeholder with Astrometry → Astr. img. (with o-c) open and brief numbered annotations.
+   :alt: Empty GUI placeholder with Astrometry → Astr. img. open and brief numbered annotations.
    :width: 100%
 
    Empty GUI placeholder, awaiting an author-provided real example. Open the named tab to configure or inspect this part of the analysis. Initialize evaluates the model; Fit and sampling are separate actions.

@@ -40,7 +40,10 @@ coordinates in a saved analysis.
 * **Fit** runs the selected optimizer and stages with the checked free parameters.
 * **Run MCMC** and **Run Nest.samp.** explore parameter distributions using the
   settings and priors in **Model opt.**.
-* **Run orb. evol** integrates the system with the **N-body** settings.
+* **Run orb. evol** integrates the system with the **N-body** settings. It runs
+  as an independent simulation that does not lock fitting or plot controls;
+  while it runs the button reads **Stop simulation**, and pressing it stops the
+  run and discards the partial orbital history.
 * **RV Auto fit** performs an automated RV planet search; inspect aliases and
   activity before accepting a candidate.
 * **Stop** cancels a supervised main-window job after confirmation and returns
@@ -48,6 +51,9 @@ coordinates in a saved analysis.
   discarded. Files already written by a backend are not rolled back. Separate
   detrending/activity helper calculations and synchronous auto searches are
   outside this main-window cancellation mechanism.
+
+.. todo:: Ask the developer whether the main-window **Stop** still stops
+   orbital runs, now that **Run orb. evol** is an independent simulation.
 
 During a supervised calculation, competing actions and parameter/session edits
 are locked. Progress appears in the status bar and **Stdout/Stderr**. Stop remains
@@ -113,10 +119,10 @@ accuracy. Test a smaller dynamical time step before trusting a timing solution.
 **Fortran opt. (RV / Transit / TTV)** configures primary/secondary LM or Simplex
 stages and their run counts; zero runs skips a stage. The current joint Fortran
 optimizer maximizes normalized Gaussian likelihood for supported RV, photometry,
-timing and enabled duration/depth combinations. Its capabilities are broader
+timing, enabled duration/depth and relative (imaging) astrometry combinations. Its capabilities are broader
 than some older RV-only tooltip wording. The LM and Simplex sub-tabs expose
 iteration/evaluation budgets, tolerances and step controls; see
-:doc:`fortran-optimization` for the defaults and their session persistence. Unsupported GP/astrometry/GR/precession
+:doc:`fortran-optimization` for the defaults and their session persistence. Unsupported GP/absolute astrometry/GR/precession
 and other model combinations use the SciPy path in the GUI. See :doc:`rvtran`.
 
 **SciPyOp opt.** exposes Nelder–Mead, TNC, Powell, CG, BFGS, Newton-CG, L-BFGS-B,
@@ -170,7 +176,7 @@ separate slots unless sharing is justified. Both support up to 60 slots in the
 current joint backend; scrolling exposes further rows.
 
 **TTVs** assigns timing files to planets and enables measured components.
-**Astrometry** separates **Hipparcos/Gaia** and **Imaging** inputs. **Activity**
+**Astrometry** separates **Hipparcos/Gaia** and **Relative / Imaging** inputs. **Activity**
 loads indicators and opens their analysis controls. The right-hand **Limits and
 Priors** controls the associated nuisance parameters. See the corresponding
 workflow chapters for file formats and conventions.

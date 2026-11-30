@@ -229,11 +229,11 @@ Astrometry → Hipparcos/Gaia
 
 .. _gui-tab-tab_36:
 
-Astrometry →  Imaging (under construction)
-------------------------------------------
+Astrometry → Relative / Imaging
+-------------------------------
 
 .. figure:: images/current/tabs/tab_36.png
-   :alt: Empty GUI placeholder with Astrometry →  Imaging (under construction) open and brief numbered annotations.
+   :alt: Empty GUI placeholder with Astrometry → Relative / Imaging open and brief numbered annotations.
    :width: 100%
 
    Empty GUI placeholder, awaiting an author-provided real example. Open the named tab to configure or inspect this part of the analysis. Initialize evaluates the model; Fit and sampling are separate actions.
