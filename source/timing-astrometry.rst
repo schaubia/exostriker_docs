@@ -42,11 +42,20 @@ The dedicated native timing evaluator and plot selector are described in :doc:`a
 Astrometry
 ----------
 
-**Astrometry → Imaging** loads relative measurements with five columns:
+**Astrometry → Relative / Imaging** loads relative measurements with five columns:
 ``BJD x sigma_x y sigma_y``. Supply coordinates and errors in a consistent
 angular unit and sky convention. Specify planet assignment and dataset use.
-Do not substitute separation/position angle without converting them and their
-uncertainties into the expected coordinate convention.
+x and y are companion-minus-primary east (Delta RA cos Dec) and north, in mas.
+An optional sixth column gives their correlation coefficient.
+Separation/position-angle files are also accepted when the header contains
+``# relative_astrometry format=sep_pa units=arcsec`` (units may be mas or
+arcsec; PA is measured north through east). Do not mix conventions without
+converting them.
+
+Set the positive **Imaging-only parallax [mas]** in the imaging panel, or give
+``# parallax_mas`` in the file header. It is fixed during imaging-only fits;
+when Hipparcos/Gaia astrometry is also enabled, imaging uses the selected
+catalogue parallax plus the fitted parallax correction.
 
 **Hipparcos/Gaia** supplies the absolute-astrometry workflow, with its own mission
 inputs and stellar reference parameters in **Astrom. param.**. Match reference
@@ -67,17 +76,25 @@ The astrometric parameters are grouped under **Astrometric parameters**. The
 **Astrometric parametrisation** selector offers two radio buttons,
 **Standard** (selected by default) and **Cartesian**. The
 **Abs. Radial Velocity [km/s]** field is the systemic stellar radial velocity;
-its tooltip says it is used only with Cartesian astrometry.
+its tooltip says it is the systemic stellar radial velocity in km/s for
+Cartesian fits with Hipparcos, Gaia, or both, and that Standard fits ignore it.
 
-.. todo:: Ask the developer what the **Cartesian** parametrisation and the new
-   acceleration parameters mean, and how to choose between them. The GUI
-   tooltips only say that the Cartesian settings are "prepared for the
-   upcoming ExTRA interface".
+.. todo:: Ask the developer what the **Cartesian** parametrisation means and how
+   to choose between it and **Standard**. One fit-checkbox tooltip still says
+   "Prepared for the upcoming ExTRA interface".
 
 Use **Astr.** or **RV+Astr.**, initialize and inspect absolute and imaging plots,
-then fit through the supported astrometric/SciPy path. Native RV/transit joint
-likelihood does not include astrometry. A zero-companion astrometric baseline
+then fit through the supported astrometric/SciPy path. The native joint fit
+includes relative (imaging) astrometry; fits that use Hipparcos/Gaia absolute
+astrometry are not supported natively and use the SciPy path. A zero-companion astrometric baseline
 can be useful before introducing orbital motion.
+
+Astrometry plot options (**Plot opt.**): **Show phased plots** folds RA/Dec
+data, model, residuals and bins using the selected planet (otherwise it shows
+BJD). **O−C subpanel** shows observed minus computed RA/Dec below the main
+plot. **Gaia + Hipparcos** overlays both missions and their models,
+independent of the **Fit** checkboxes. **Imaging: lock aspect ratio** keeps
+equal RA and Dec scales (1:1) in imaging sky-plane plots.
 
 The active ExTRA low-level ``astrometry.orbit`` interface uses radians, days and
 mas, with east (RA*) then north output. GUI angles are in degrees. Stellar-reflex

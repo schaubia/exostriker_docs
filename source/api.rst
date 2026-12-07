@@ -62,8 +62,9 @@ Data import methods
      - Load photometry or supported FITS; initialize the dataset's offset/jitter flags.
    * - ``add_ttv_dataset(name, path, ttv_idset=0, planet=0, use=False, stellar_density=None, Rpl_Rst=None)``
      - Import timing and optional summary measurements; explicitly enable and assign the planet.
-   * - ``add_ast_dataset(name, path, ast_idset=0, planet=0, use=False)``
-     - Load five-column relative astrometry.
+   * - ``add_ast_dataset(name, path, ast_idset=0, planet=1, use=False)``
+     - Load relative astrometry (five columns ``BJD x sigma_x y sigma_y``, or
+       separation/PA with a ``format=sep_pa`` header).
    * - ``add_ast_dataset_hipp(...)`` / ``add_ast_dataset_gaia(...)``
      - Mission-specific absolute astrometry import; these are not generic imaging importers.
    * - ``add_act_dataset(name, path, act_idset=0)``

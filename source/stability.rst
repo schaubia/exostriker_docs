@@ -16,7 +16,9 @@ the encounter/eccentricity regime and check the units displayed by each field.
 **Test arbitary configuration** allows explicit starting configurations;
 **Integrate mcmc/Nest. Samp.** explores saved posterior draws rather than only the
 best fit. Set sample selection/count and integration settings before execution.
-Run with **Run orb. evol**.
+Run with **Run orb. evol**. The integration runs as an independent simulation
+that does not lock fitting or plot controls. While it runs the button reads
+**Stop simulation**; stopping it discards the partial orbital history.
 
 **Orb. Evol. → Orb. elem.** plots semimajor axes, eccentricities, arguments of
 periastron, inclinations/nodes and energy diagnostics. **Orb. view** displays the
@@ -33,4 +35,8 @@ not prove indefinite stability or establish posterior probability of stability.
 **Plot opt. → N-body** changes axes, lines/markers, colors, opacity, angle folding,
 range/hold and pair/planet selectors using existing history arrays. Per-planet
 colors are local to each plot and saved in the session. Styling changes do not
-rerun the integration. Main-window Stop discards an unfinished orbital history.
+rerun the integration. **Stop simulation** discards an unfinished orbital history.
+
+.. todo:: Ask the developer whether the main-window **Stop** also stops an
+   independent orbital simulation (the main **Stop** handler, gui.py:12171, acts on
+   supervised jobs; the orbital run has its own stop, gui.py:10890).
