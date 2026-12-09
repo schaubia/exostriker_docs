@@ -1,25 +1,27 @@
 {
   "upstream_repo": "https://github.com/3fon3fonov/exostriker",
-  "documented_commit": "a34ab22e1c3825b9d497ba431bf5fdc0828bf622",
-  "documented_version": "0.98.0",
+  "documented_commit": "5447a8c3ba0e1457529c2b19aa7f2f73cd9b0a07",
+  "documented_version": "0.98.7",
   "manual_repo": "https://github.com/3fon3fonov/exostriker-manual",
   "documented_manual_commit": "e28df8db49d37b70518f15e4d8a72f1ff35c0f26",
-  "last_sync": "2026-11-30",
+  "last_sync": "2026-12-09",
   "pending_pages": [],
   "notes": "source/ is the developer's manual (docs/source at documented_manual_commit) plus the pages in local_edits, which are our own additions for code changes not yet in his manual. When he changes a page in local_edits, merge by hand; when his manual covers our addition, drop it from local_edits.",
   "local_edits": {
     "source/qso-mode.rst": "QSO mode: GP labels show mag instead of m/s (exostriker/lib/qso.py, 0.97.1)",
-    "source/timing-astrometry.rst": "TTVs/Transit Depths/Transit Durations; Astrometric parametrisation (Standard/Cartesian), Abs. Radial Velocity (exostriker/lib/UI/es.ui, 0.97.5); 0.98.0: Relative / Imaging tab, sep_pa format + 6th correlation column, Imaging-only parallax, new Abs. RV tooltip, astrometry plot options, native joint fit includes relative astrometry (es.ui, help_content.py, relative_astrometry.py, native_joint_fit.py, commits a5de77c/aa0e8b8/a34ab22)",
+    "source/timing-astrometry.rst": "TTVs/Transit Depths/Transit Durations; Astrometric parametrisation (Standard/Cartesian), Abs. Radial Velocity (exostriker/lib/UI/es.ui, 0.97.5); 0.98.0: Relative / Imaging tab, sep_pa format + 6th correlation column, Imaging-only parallax, new Abs. RV tooltip, astrometry plot options, native joint fit includes relative astrometry (es.ui, help_content.py, relative_astrometry.py, native_joint_fit.py, commits a5de77c/aa0e8b8/a34ab22); 0.98.7: Peridogram / Astrometric periodograms window (lib/UI/astrometry_periodogram.ui, astrometry_periodogram_readme.ui, commit bd62fd5)",
     "source/gui.rst": "Phased RV plots: period slider ±10%, 0.1-day steps (exostriker/lib/UI/rv_phase_options.ui, 0.97.5); 0.98.0: Run orb. evol independent simulation / Stop simulation + todo, Relative / Imaging, native fit relative astrometry (gui.py:10866-10896, native_joint_fit.py, a34ab22)",
     "source/tab-tools.rst": "xterm README button and install commands (exostriker/lib/UI/xterm_readme.ui, 0.97.5)",
-    "source/tab-plots.rst": "TTV → TDVs renamed Transit Depths; todo for Transit Durations (es.ui, 0.97.5); 0.98.0: Astr. img. (with o-c) renamed Astr. img. (es.ui:1261, a34ab22)",
+    "source/tab-plots.rst": "TTV → TDVs renamed Transit Depths; todo for Transit Durations (es.ui, 0.97.5); 0.98.0: Astr. img. (with o-c) renamed Astr. img. (es.ui:1261, a34ab22); 0.98.7: Peridogram button in Astr. Hipp/Gaia opens Astrometric periodograms (es.ui:1256-1258, commit bd62fd5)",
     "source/conf.py": "extensions = ['sphinx.ext.todo'] so .. todo:: notes build under -W (0.97.5); version/release follow documented_version",
     "source/helper-windows.rst": "Cornerplots: stellar inputs for derived mass/semimajor axis/radius (exostriker/lib/UI/cornerplot_stellar_options.ui, 0.97.5 commit 8de245f)",
     "source/stability.rst": "Run orb. evol independent simulation, Stop simulation + todo on main-window Stop (gui.py:10866-10896, 0.98.0 commit a34ab22)",
-    "source/api.rst": "add_ast_dataset planet=1 default; relative astrometry sep_pa format (RV_mod/__init__.py:5614, relative_astrometry.py, 0.98.0 commit a34ab22)",
+    "source/api.rst": "add_ast_dataset planet=1 default; relative astrometry sep_pa format (RV_mod/__init__.py:5614, relative_astrometry.py, 0.98.0 commit a34ab22); 0.98.1: fit.mcmc_nwalkers / fit.ns_nlive absolute sampler counts, nwalkers_fact / live_points_fact legacy (RV_mod/__init__.py:4300-4317, 5270, 5298; commit 76c3c16)",
     "source/tab-appearance.rst": "Plot opt. → Astr. renamed Astrometry (es.ui:80654, 0.97.6 commit a5de77c)",
     "source/tab-data.rst": "Astrometry → Imaging (under construction) renamed Relative / Imaging (es.ui:127593, 0.98.0 commit a34ab22)",
     "source/index.rst": "Version line: review date and package version follow last_sync and documented_version",
-    "source/documentation.rst": "Version line: check date and package metadata follow last_sync and documented_version"
+    "source/documentation.rst": "Version line: check date and package metadata follow last_sync and documented_version",
+    "source/otbfpu.rst": "Sampler table: MCMC walkers / Live points are absolute counts (defaults 100/1000, legacy factor mode for old sessions); lnL + ln prior fit statistic (es.ui:71720, 72722, 90117; lib/sampling_counts.py; fit_statistics.py; 0.98.1 commit 76c3c16)",
+    "source/rvtran.rst": "RV model plotting range: editing N points / model start / model end redraws the RV model without refitting (gui.py:4888, 16248-16250; lib/rv_plot_refresh.py; 0.98.7b commit 5447a8c)"
   }
 }

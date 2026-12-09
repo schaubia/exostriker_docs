@@ -77,7 +77,9 @@ In **Plot opt. → RV**, **N points to draw model** sets the RV curve's sample
 count. **Model start before first RV [d]** extends the curve before the earliest
 RV observation, and **Model end after last RV [d]** extends it after the latest
 RV observation. These controls apply to joint RV+transit fits too. Regenerate
-the model with **Initialize** or **Fit** after changing the controls.
+the model with **Initialize** or **Fit** after changing the controls. Since version
+0.98.7b, once an RV model exists, leaving one of these three fields after editing
+it also redraws the RV model plot on the new grid without refitting.
 
 The orbital epoch is a reference for the physical model; it does not force an
 endpoint of the displayed RV curve. Transit and timing data at distant dates

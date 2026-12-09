@@ -106,7 +106,9 @@ native optimizer and SciPy paths; see :doc:`rvtran`.
 The module functions ``rv.run_SciPyOp(fit, ...)``, ``rv.run_mcmc(fit, ...)`` and
 ``rv.run_nestsamp(fit, ...)`` run the corresponding workflows using session
 settings. Configure free coordinates, bounds, priors, sampler settings and data
-selection first. The bundled examples show the full setup and result exports.
+selection first. Sampler sizes are set with ``fit.mcmc_nwalkers`` (total walkers,
+default 100) and ``fit.ns_nlive`` (total live points, default 1000);
+``nwalkers_fact`` and ``live_points_fact`` are kept for older sessions and scripts. The bundled examples show the full setup and result exports.
 Use an ``if __name__ == '__main__':`` guard in scripts with multiprocessing.
 The GUI's Stop/rollback supervision is not supplied automatically to arbitrary
 API calls; arrange process control/time limits for unattended work.
