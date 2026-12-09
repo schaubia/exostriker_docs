@@ -219,6 +219,11 @@ Astrometry → Astr. Hipp/Gaia
 
    Empty GUI placeholder, awaiting an author-provided real example. Open the named tab to configure or inspect this part of the analysis. Initialize evaluates the model; Fit and sampling are separate actions.
 
+This tab has a **Peridogram** button (spelled this way in the application). It
+opens a separate **Astrometric periodograms** window: a circular likelihood
+periodogram of the selected Hipparcos/Gaia epoch astrometry, using catalogue
+single-star residuals or the current model O−C. See :doc:`timing-astrometry`.
+
 .. _gui-tab-tab_190:
 
 Astrometry → Astr. img.

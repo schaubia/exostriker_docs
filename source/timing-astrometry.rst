@@ -96,6 +96,19 @@ plot. **Gaia + Hipparcos** overlays both missions and their models,
 independent of the **Fit** checkboxes. **Imaging: lock aspect ratio** keeps
 equal RA and Dec scales (1:1) in imaging sky-plane plots.
 
+The **Peridogram** button (spelled this way in the application) in the
+**Astr. Hipp/Gaia** tab opens the **Astrometric
+periodograms** window, a circular likelihood search of the selected
+Hipparcos/Gaia scans. Choose the residual source (**Catalogue** or
+**Model O−C**), the datasets, the **Baseline (per dataset)** correction,
+**Minimum period [days]**, **Maximum period [days]**, **Frequency
+oversampling** and **Power normalization** (**Δ ln L** or **Δ χ² / χ²
+baseline**). The display can be **Combined**, **RA**, **Dec** or **All three**;
+optional overlays are **FAP bounds**, **Sampling window** and **Log period**.
+Use **Run periodogram**, **Cancel**, **Export CSV…** and **Close**; **README**
+describes the method (Delisle & Ségransan 2022, A&A 667, A172). Only circular
+orbits are searched; existing orbits stay fixed and the session is unchanged.
+
 The active ExTRA low-level ``astrometry.orbit`` interface uses radians, days and
 mas, with east (RA*) then north output. GUI angles are in degrees. Stellar-reflex
 and relative-orbit sign/node conventions require conversion; do not pass a GUI

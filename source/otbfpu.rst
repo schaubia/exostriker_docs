@@ -71,8 +71,8 @@ Sampler controls at a glance
 
    * - Setting
      - Interpretation
-   * - N walkers factor / live points factor
-     - Multiplied by the number of free dimensions; increasing a factor increases ensemble/live-point size and cost. Inspect the actual resulting count.
+   * - **MCMC walkers** / **Live points**
+     - Absolute counts, independent of the number of free parameters (defaults: 100 walkers, 1000 live points). MCMC needs at least twice as many walkers as free parameters. For dynamic nested sampling, live points is the initial count. Larger counts increase ensemble/live-point size and cost. Sessions saved with older versions keep the earlier factor mode (factor times the number of free dimensions).
    * - Init. Gaussian Ball
      - Spread around the starting solution; it must produce distinct valid points within bounds, not an identical ensemble.
    * - Burning phase / MCMC phase
@@ -102,6 +102,9 @@ Fit statistics
 The GUI's combined information criteria use ``AIC = -2 lnL + 2 k`` and
 ``BIC = -2 lnL + k ln(N)``, where k counts unique free parameters and N the
 included observations. Shared physical coordinates must not be counted twice.
+The fit statistics also show **lnL + ln prior**: the data log likelihood plus
+the joint log prior, using the same priors and bounds as the optimizer. AIC and
+BIC use the data likelihood alone.
 Component parameter counts are nominal diagnostic counts rather than
 leverage-based effective degrees of freedom. GP/noise models complicate naive
 interpretations of reduced chi-squared and tests based on it.
