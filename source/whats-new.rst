@@ -1,5 +1,38 @@
-New in this 0.97.1 manual update
-================================
+What's new
+==========
+
+Newest changes first. Each item links to the page that describes it.
+
+0.97.2 – 0.98.7: code changes documented since the 0.97.1 manual update
+-----------------------------------------------------------------------
+
+* **0.98.7** – **MCMC walkers** and **Live points** are now absolute counts
+  (defaults 100 and 1000); old sessions keep the factor mode. The fit statistics
+  also show **lnL + ln prior**. See :doc:`otbfpu` and :doc:`api`.
+* **0.98.7** – New **Astrometric periodograms** window, opened with the
+  **Peridogram** button in **Astr. Hipp/Gaia**. See :doc:`timing-astrometry` and
+  :doc:`tab-plots`.
+* **0.98.7b** – Leaving one of the RV model plotting-range fields redraws the RV
+  model without refitting. See :doc:`rvtran`.
+* **0.98.0** – **Run orb. evol** runs an independent simulation; its button
+  shows **Stop simulation**. See :doc:`stability` and :doc:`gui`.
+* **0.98.0** – **Astrometry → Relative / Imaging**: ``sep_pa`` files, an optional
+  6th correlation column, **Imaging-only parallax [mas]**, and relative (imaging)
+  astrometry in the native joint fit. See :doc:`timing-astrometry` and :doc:`api`.
+* **0.97.6 – 0.98.0** – Renamed tabs: **Plot opt. → Astrometry** and
+  **Astr. img.**; new astrometry plot options (**Show phased plots**,
+  **O−C subpanel**, **Gaia + Hipparcos**, **Imaging: lock aspect ratio**).
+  See :doc:`tab-appearance`, :doc:`tab-plots` and :doc:`timing-astrometry`.
+* **0.97.5** – Cornerplots take stellar inputs for derived mass, semi-major axis
+  and radius. See :doc:`helper-windows`.
+* **0.97.5** – **TTV → TDVs** is now **Transit Depths**; astrometric
+  parametrisation (**Standard** / **Cartesian**) and **Abs. Radial Velocity**;
+  the phased RV plot has a period slider (±10%, 0.1-day steps); the xterm tab has
+  a **README** button. See :doc:`tab-plots`, :doc:`timing-astrometry`,
+  :doc:`gui` and :doc:`tab-tools`.
+
+0.97.1: manual update by Trifon Trifonov
+----------------------------------------
 
 The manual now includes a :doc:`tab-by-tab full-window gallery <tab-gallery>`
 and a :doc:`QSO-mode check <qso-mode>`, alongside the shorter
@@ -8,7 +41,7 @@ examples supplied by the author. They keep the plots, open settings and dataset
 panels in context; no observation data or fitted examples are invented.
 
 Activity diagnostics and coupled models
----------------------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 * **Plot opt. → Activity** now follows the RV/transit Size, Alpha, Symbol and
   Color controls, with the same pickers. It also holds activity-model styling
@@ -35,7 +68,7 @@ Activity diagnostics and coupled models
   from sampling or SciPy when available.
 
 Fitting and interpretation
----------------------------
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 **Adopt best P** transfers the GLS/MLP sine period, amplitude and orbital phase
 into the first free planet slot and evaluates the model without launching an
@@ -61,7 +94,7 @@ fitted planets contributing to the stellar motion. Unchecked missions remain
 available for inspection but do not enter the likelihood or observation counts.
 
 QSO presentation
------------------
+~~~~~~~~~~~~~~~~
 
 ``-QSO`` keeps its existing GP, sine and quasar/test-data workflows. New
 stellar-activity coupling, magnetic-cycle, transit and astrometric entry points
