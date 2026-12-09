@@ -98,5 +98,13 @@ under "Screenshots to re-capture" in the PR and in `.sync-reports/<version>.md`.
 
 ## Workflow
 
-Run `/sync-docs` (see `.claude/commands/sync-docs.md`). It uses the agents in
-`.claude/agents/`: change-scout → docs-mapper → docs-writer → docs-verifier.
+There are two kinds of sync, each with its own scheduled task and PR branch:
+
+- **Code** → `/sync-code` (`.claude/commands/sync-code.md`), Mondays and
+  Thursdays, branch `docs-sync/<version>`: documents new Exo-Striker releases.
+- **Developer's manual** → `/sync-manual` (`.claude/commands/sync-manual.md`),
+  monthly, branch `docs-manual/<hash>`: copies his manual updates into ours.
+
+Only one sync PR may be open at a time (both change `.exostriker-sync`).
+`/sync-docs` does both at once, for manual use only. All of them use the agents
+in `.claude/agents/`: change-scout → docs-mapper → docs-writer → docs-verifier.

@@ -1,6 +1,10 @@
 ---
-description: Sync the Exo-Striker manual with the developer's manual and the latest code, and open a PR for review
+description: Sync with both the developer's manual and the latest code in one PR (manual use only; the scheduled tasks use /sync-code and /sync-manual)
 ---
+The scheduled tasks use `/sync-code` (code releases, Mondays and Thursdays)
+and `/sync-manual` (the developer's manual, monthly). Use this combined
+procedure only when asked to do both at once.
+
 You are the orchestrator. Follow CLAUDE.md. Do the steps in order and stop
 at the first failure, reporting it.
 

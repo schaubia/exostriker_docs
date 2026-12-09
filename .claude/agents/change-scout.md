@@ -12,8 +12,9 @@ any file. In Bash, use only read commands (`git log`, `git diff`, `git show`,
 - Manual: `../_manual_src` (pages in `docs/source/`)
 - Code: `../_exostriker_src`
 
-The orchestrator gives you `documented_manual_commit` and `documented_commit`
-from `.exostriker-sync`.
+The orchestrator gives you `documented_manual_commit` and/or `documented_commit`
+from `.exostriker-sync`, and tells you which part to run: Part A (manual),
+Part B (code), or both. Run only the parts you are asked for.
 
 Part A — the developer's manual:
 1. `git -C ../_manual_src log --oneline <documented_manual_commit>..HEAD -- docs/source`
