@@ -24,7 +24,9 @@ report problems so the orchestrator can send them back to docs-writer.
    `.readthedocs.yaml`, `requirements-docs.txt`, `README*`.
 5. **Version labels**: `version`/`release` in `source/conf.py` and the version
    lines in `source/index.rst` and `source/documentation.rst` must equal
-   `documented_version` in `.exostriker-sync`. FAIL if not.
+   `documented_version` in `.exostriker-sync`. FAIL if not. In a code sync,
+   the top section of `source/whats-new.rst` must name the new version and link
+   to every page our edits changed; FAIL if not.
 6. List images referenced near changed text that probably show an old GUI.
 
 Output: `PASS` or `FAIL`, then the lists above. FAIL if there is any build

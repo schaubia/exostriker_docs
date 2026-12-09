@@ -28,7 +28,8 @@ Do the steps in order and stop at the first failure, reporting it.
 9. **Update the state.** In `.exostriker-sync`, set `documented_commit`,
    `documented_version` and `last_sync` (leave `documented_manual_commit`
    unchanged); add every page with our own edits to `local_edits`. Then update
-   the **version labels** listed in CLAUDE.md. Write
+   the **version labels** listed in CLAUDE.md and add the new changes to the top
+   section of `source/whats-new.rst` (CLAUDE.md, "What's new page"). Write
    `.sync-reports/<new_version>.md` with the change report, the verifier result
    and the screenshots to re-capture.
 10. **Commit and open a PR** to `schaubia/exostriker_docs` (base: `main`).

@@ -78,7 +78,17 @@ The version the site shows must match `documented_version` in
   (package metadata <version>)" line
 
 Use `last_sync` as the date. Do not change version numbers that describe history
-or images (e.g. "New in this 0.97.1 manual update", "captures of version 0.97.1").
+or images (e.g. "0.97.1: manual update by Trifon Trifonov", "captures of version 0.97.1").
+
+## What's new page (update in every code sync PR)
+
+`source/whats-new.rst` lists the newest changes first. Every code sync adds one
+bullet per user-visible change to the top section (`<first> – <new version>: code
+changes documented since ...`; widen the range in its heading), each starting with
+**<version>** and ending with `See :doc:`<page>`.` for the pages it changed. Only
+changes we documented, in one or two short sentences. The developer's own sections
+below it stay as he wrote them; when he adds a new section to his manual, keep our
+section on top and his below it.
 
 ## Style of the .rst pages
 

@@ -22,6 +22,7 @@
     "source/index.rst": "Version line: review date and package version follow last_sync and documented_version",
     "source/documentation.rst": "Version line: check date and package metadata follow last_sync and documented_version",
     "source/otbfpu.rst": "Sampler table: MCMC walkers / Live points are absolute counts (defaults 100/1000, legacy factor mode for old sessions); lnL + ln prior fit statistic (es.ui:71720, 72722, 90117; lib/sampling_counts.py; fit_statistics.py; 0.98.1 commit 76c3c16)",
-    "source/rvtran.rst": "RV model plotting range: editing N points / model start / model end redraws the RV model without refitting (gui.py:4888, 16248-16250; lib/rv_plot_refresh.py; 0.98.7b commit 5447a8c)"
+    "source/rvtran.rst": "RV model plotting range: editing N points / model start / model end redraws the RV model without refitting (gui.py:4888, 16248-16250; lib/rv_plot_refresh.py; 0.98.7b commit 5447a8c)",
+    "source/whats-new.rst": "Page title 'What's new'; our top section lists documented code changes 0.97.2 – 0.98.7; his 0.97.1 section kept below with headings one level down"
   }
 }
