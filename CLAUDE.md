@@ -68,6 +68,18 @@ If a folder already exists, run `git -C <folder> fetch` and
 commit our docs describe, and `local_edits`: the pages where we added text for
 code changes not yet in his manual. Update it in the same PR as the doc changes.
 
+## Version labels (update in every sync PR)
+
+The version the site shows must match `documented_version` in
+`.exostriker-sync`, even when the developer's manual still shows an older one:
+- `source/conf.py`: `version` and `release`
+- `source/index.rst`: the "reviewed on <date> ... package version is <version>" line
+- `source/documentation.rst`: the "checked against the local source on <date>
+  (package metadata <version>)" line
+
+Use `last_sync` as the date. Do not change version numbers that describe history
+or images (e.g. "New in this 0.97.1 manual update", "captures of version 0.97.1").
+
 ## Style of the .rst pages
 
 - Follow the style of the developer's manual: reStructuredText, Sphinx with

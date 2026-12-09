@@ -21,7 +21,9 @@ at the first failure, reporting it.
    still fails, open the PR as a draft and list the open problems.
 8. **Update the state.** In `.exostriker-sync`, set `documented_commit`,
    `documented_version`, `documented_manual_commit` and `last_sync`; add every
-   page with our own code-change edits to `local_edits` (and remove dropped ones). Write
+   page with our own code-change edits to `local_edits` (and remove dropped ones).
+   Then update the **version labels** listed in CLAUDE.md to the new
+   `documented_version` and `last_sync` date. Write
    `.sync-reports/<new_version>.md` with the change report, the verifier result
    and the screenshots to re-capture.
 9. **Commit and open a PR** to `schaubia/exostriker_docs` (base: `main`).

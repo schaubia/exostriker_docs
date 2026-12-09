@@ -13,11 +13,13 @@
     "source/gui.rst": "Phased RV plots: period slider ±10%, 0.1-day steps (exostriker/lib/UI/rv_phase_options.ui, 0.97.5); 0.98.0: Run orb. evol independent simulation / Stop simulation + todo, Relative / Imaging, native fit relative astrometry (gui.py:10866-10896, native_joint_fit.py, a34ab22)",
     "source/tab-tools.rst": "xterm README button and install commands (exostriker/lib/UI/xterm_readme.ui, 0.97.5)",
     "source/tab-plots.rst": "TTV → TDVs renamed Transit Depths; todo for Transit Durations (es.ui, 0.97.5); 0.98.0: Astr. img. (with o-c) renamed Astr. img. (es.ui:1261, a34ab22)",
-    "source/conf.py": "extensions = ['sphinx.ext.todo'] so .. todo:: notes build under -W (0.97.5)",
+    "source/conf.py": "extensions = ['sphinx.ext.todo'] so .. todo:: notes build under -W (0.97.5); version/release follow documented_version",
     "source/helper-windows.rst": "Cornerplots: stellar inputs for derived mass/semimajor axis/radius (exostriker/lib/UI/cornerplot_stellar_options.ui, 0.97.5 commit 8de245f)",
     "source/stability.rst": "Run orb. evol independent simulation, Stop simulation + todo on main-window Stop (gui.py:10866-10896, 0.98.0 commit a34ab22)",
     "source/api.rst": "add_ast_dataset planet=1 default; relative astrometry sep_pa format (RV_mod/__init__.py:5614, relative_astrometry.py, 0.98.0 commit a34ab22)",
     "source/tab-appearance.rst": "Plot opt. → Astr. renamed Astrometry (es.ui:80654, 0.97.6 commit a5de77c)",
-    "source/tab-data.rst": "Astrometry → Imaging (under construction) renamed Relative / Imaging (es.ui:127593, 0.98.0 commit a34ab22)"
+    "source/tab-data.rst": "Astrometry → Imaging (under construction) renamed Relative / Imaging (es.ui:127593, 0.98.0 commit a34ab22)",
+    "source/index.rst": "Version line: review date and package version follow last_sync and documented_version",
+    "source/documentation.rst": "Version line: check date and package metadata follow last_sync and documented_version"
   }
 }

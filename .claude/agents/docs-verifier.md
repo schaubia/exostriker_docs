@@ -22,7 +22,10 @@ report problems so the orchestrator can send them back to docs-writer.
 4. **Allowed paths**: `git diff --name-only main` and `git status --porcelain`
    must list only `source/**`, `.exostriker-sync`, `.sync-reports/**`,
    `.readthedocs.yaml`, `requirements-docs.txt`, `README*`.
-5. List images referenced near changed text that probably show an old GUI.
+5. **Version labels**: `version`/`release` in `source/conf.py` and the version
+   lines in `source/index.rst` and `source/documentation.rst` must equal
+   `documented_version` in `.exostriker-sync`. FAIL if not.
+6. List images referenced near changed text that probably show an old GUI.
 
 Output: `PASS` or `FAIL`, then the lists above. FAIL if there is any build
 warning or error, any ❌, an unplanned difference from the manual, or a file
