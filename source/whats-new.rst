@@ -3,9 +3,13 @@ What's new
 
 Newest changes first. Each item links to the page that describes it.
 
-0.97.2 – 0.98.7: code changes documented since the 0.97.1 manual update
+0.97.2 – 0.98.8: code changes documented since the 0.97.1 manual update
 -----------------------------------------------------------------------
 
+* **0.98.8** – New **Mix** inclination-prior sub-tab for each planet in
+  **Limits and Priors** (sin(i) or uniform cos(i), in degrees). Fits with an
+  active Mix prior use the SciPy optimizer instead of the native Fortran one.
+  See :doc:`tab-priors`, :doc:`fortran-optimization` and :doc:`otbfpu`.
 * **0.98.7** – **MCMC walkers** and **Live points** are now absolute counts
   (defaults 100 and 1000); old sessions keep the factor mode. The fit statistics
   also show **lnL + ln prior**. See :doc:`otbfpu` and :doc:`api`.

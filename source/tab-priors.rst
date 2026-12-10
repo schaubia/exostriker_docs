@@ -18,6 +18,19 @@ Limits and Priors
 
    Empty GUI placeholder, awaiting an author-provided real example. Set hard bounds and one prior family per coordinate. Gaussian priors need positive sigma; Jeffreys limits must be positive and ordered.
 
+Each planet tab also has a **Mix** sub-tab, after the Gaussian and Jeffreys ones.
+It has two rows, **sin(i) [deg]** and **cos(i) [deg]**, each with an enable
+checkbox and **Minimum** / **Maximum** boxes in degrees (0 to 180). Both rows
+give a prior density proportional to sin(i), that is, isotropic orbital
+orientations, uniform in cos(i), truncated to the chosen range. The prior
+applies only to a fitted planetary inclination. Use only one of Gaussian,
+Jeffreys, sin(i) or cos(i) for an inclination: ticking one unticks the others.
+The range is intersected with the inclination **Bounds** and the two must
+overlap; the minimum must be below the maximum. Fits with an active Mix prior
+use the SciPy optimizer, see :doc:`fortran-optimization`.
+
+.. todo:: Screenshot of **Limits and Priors → pl. N → Mix** not yet available.
+
 .. _gui-tab-tab_6:
 
 Limits and Priors → pl. 1

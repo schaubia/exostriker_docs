@@ -149,6 +149,15 @@ positive parameter values and positive, ordered normalization endpoints.
 Parameter hard bounds remain separately enforced. **Init** validates the
 starting bounds and evaluates the model without optimizing.
 
+An active **Mix** inclination prior (sin(i) or uniform cos(i)) is not supported
+by the native Fortran optimizer. The fit is routed to the configured SciPy
+optimizer and prints ``Mix inclination prior: using SciPy posterior
+optimization.`` Calling ``JointFitProblem.solve`` directly with such a prior
+and any method other than ``'evaluate'`` raises ``Mix inclination priors require SciPy; use session.fitting() or
+session.fit_native() for automatic routing.`` The Mix range must satisfy
+0 <= minimum < maximum <= 180 degrees and must overlap the inclination bounds;
+the bounds are kept. A fixed inclination gets no Mix prior.
+
 If free-parameter errors are ``NaN``, read the covariance diagnostic in the
 calculation output. It distinguishes non-convergence, a covariance step crossing
 a bound, a solution at a bound, failed model derivatives, and a singular or

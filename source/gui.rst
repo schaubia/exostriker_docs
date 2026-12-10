@@ -104,7 +104,8 @@ nuisance parameters; distinguish reference-epoch quantities from orbital element
 bounds/priors. The right-hand tab of the same name covers dataset offsets,
 jitters, trends, limb darkening and dilution. Hard bounds restrict the allowed
 space. Gaussian priors require a mean and positive sigma; Jeffreys priors need
-positive ordered limits. Choose one prior family for a coordinate. Sampling
+positive ordered limits. Planet inclinations also have a **Mix** prior (sin(i) or
+uniform cos(i)), see :doc:`tab-priors`. Choose one prior family for a coordinate. Sampling
 with inappropriate bounds can suppress valid solutions or admit unphysical ones.
 
 Model options (4)
