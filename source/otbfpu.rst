@@ -13,6 +13,9 @@ noise models and the actual likelihood backend.
 Native Fortran LM/Simplex includes enabled Gaussian and Jeffreys priors in the
 fitted objective and local covariance. With priors enabled the result is a MAP
 estimate. See :doc:`fortran-optimization` for score reporting and backend selection.
+An enabled **Mix** inclination prior is not handled by the native Fortran
+optimizer; the fit is routed to the configured SciPy optimizer. The Mix prior is
+included in lnL + ln prior and in MCMC and nested sampling.
 
 Local parameter errors
 ----------------------

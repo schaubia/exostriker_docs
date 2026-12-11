@@ -4,7 +4,7 @@ Exo-Striker user and API manual
 Exo-Striker combines radial velocities, transit photometry, transit timings,
 astrometry, stellar activity diagnostics, and orbital dynamics in one interactive
 application. This manual describes the **local source checkout reviewed on
-9 December 2026**, whose package version is **0.98.7**. Development features may
+10 December 2026**, whose package version is **0.98.8**. Development features may
 precede the release distributed on PyPI. Record your source revision alongside
 saved sessions and published results.
 

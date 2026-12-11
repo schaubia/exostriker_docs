@@ -87,6 +87,8 @@ that returning means convergence.
 ``fit.fit_native(method=None, **options)`` optimizes supported joint Gaussian
 RV/LC/TTV/TDV configurations. ``'LM'`` and ``'Simplex'`` explicitly select methods;
 None uses configured stages. Set ``fit.init_fit=False`` for optimization.
+With an active **Mix** inclination prior, ``fit.fit_native()`` and ``fit.fitting()``
+route to SciPy automatically.
 It returns the session, with results on ``fit.fit_results``:
 
 .. code-block:: python
