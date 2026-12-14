@@ -91,10 +91,18 @@ can be useful before introducing orbital motion.
 
 Astrometry plot options (**Plot opt.**): **Show phased plots** folds RA/Dec
 data, model, residuals and bins using the selected planet (otherwise it shows
-BJD). **O−C subpanel** shows observed minus computed RA/Dec below the main
-plot. **Gaia + Hipparcos** overlays both missions and their models,
-independent of the **Fit** checkboxes. **Imaging: lock aspect ratio** keeps
-equal RA and Dec scales (1:1) in imaging sky-plane plots.
+BJD). When **plot RA/Dec** is checked, an **O−C [mas]** panel (observed minus
+computed) is always shown below the RA/Dec-against-time plot, in
+**Astr. Hipp/Gaia** and in the imaging plots. **Gaia + Hipparcos** overlays
+both missions and their models, independent of the **Fit** checkboxes.
+**Imaging: lock aspect ratio** (checked by default) keeps equal RA and Dec
+scales (1:1) in imaging sky-plane plots. **Show North / East (relative and
+absolute)** (checked by default) marks the north and east directions on the
+relative and absolute astrometry sky-plane plots; it is hidden when plotting
+coordinates against time. In the phased RA/Dec plot of **Astr. Hipp/Gaia**
+(with **plot RA/Dec** and **Show phased plots** checked), hold Shift and drag
+with the left mouse button to shift the phase; the plot updates when you
+release the button, and ordinary pan and zoom still work.
 
 The **Peridogram** button (spelled this way in the application) in the
 **Astr. Hipp/Gaia** tab opens the **Astrometric

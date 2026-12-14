@@ -3,9 +3,16 @@ What's new
 
 Newest changes first. Each item links to the page that describes it.
 
-0.97.2 – 0.98.8: code changes documented since the 0.97.1 manual update
+0.97.2 – 0.98.9: code changes documented since the 0.97.1 manual update
 -----------------------------------------------------------------------
 
+* **0.98.9** – Astrometry plot options: the **O−C subpanel** checkbox is gone; an
+  **O−C [mas]** panel is always shown with **plot RA/Dec**, now also for imaging.
+  New **Show North / East (relative and absolute)**, **Imaging: lock aspect
+  ratio** is on by default, and Shift + left-drag shifts the phase of the
+  **Astr. Hipp/Gaia** phased plot. See :doc:`timing-astrometry`.
+* **0.98.9** – New **Runtime timeout [s]** for orbital evolution (on by default,
+  1000 s). See :doc:`stability`.
 * **0.98.8** – New **Mix** inclination-prior sub-tab for each planet in
   **Limits and Priors** (sin(i) or uniform cos(i), in degrees). Fits with an
   active Mix prior use the SciPy optimizer instead of the native Fortran one.

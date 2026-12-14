@@ -19,6 +19,8 @@ best fit. Set sample selection/count and integration settings before execution.
 Run with **Run orb. evol**. The integration runs as an independent simulation
 that does not lock fitting or plot controls. While it runs the button reads
 **Stop simulation**; stopping it discards the partial orbital history.
+**Runtime timeout [s]** (checked by default, 1000 s) limits the wall-clock
+runtime of a SWIFT or REBOUND integration; uncheck it for no runtime limit.
 
 **Orb. Evol. → Orb. elem.** plots semimajor axes, eccentricities, arguments of
 periastron, inclinations/nodes and energy diagnostics. **Orb. view** displays the
