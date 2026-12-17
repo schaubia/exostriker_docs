@@ -51,6 +51,11 @@ Separation/position-angle files are also accepted when the header contains
 ``# relative_astrometry format=sep_pa units=arcsec`` (units may be mas or
 arcsec; PA is measured north through east). Do not mix conventions without
 converting them.
+For x/y positions in arcseconds, start the file with
+``# relative_astrometry format=xy units=arcsec`` (columns: BJD, east, sigma east,
+north, sigma north, in arcsec). Both coordinates and their uncertainties are
+converted to mas on import, so plots still show mas. Without a units header, mas
+is assumed. Reload the dataset after adding or changing its header.
 
 Set the positive **Imaging-only parallax [mas]** in the imaging panel, or give
 ``# parallax_mas`` in the file header. It is fixed during imaging-only fits;

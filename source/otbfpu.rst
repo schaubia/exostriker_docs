@@ -13,8 +13,8 @@ noise models and the actual likelihood backend.
 Native Fortran LM/Simplex includes enabled Gaussian and Jeffreys priors in the
 fitted objective and local covariance. With priors enabled the result is a MAP
 estimate. See :doc:`fortran-optimization` for score reporting and backend selection.
-An enabled **Mix** inclination prior is not handled by the native Fortran
-optimizer; the fit is routed to the configured SciPy optimizer. The Mix prior is
+An enabled **Mix** inclination prior is not handled by the native joint Fortran
+fitter; the fit is routed to the configured SciPy optimizer. The Mix prior is
 included in lnL + ln prior and in MCMC and nested sampling.
 
 Local parameter errors
@@ -108,6 +108,11 @@ included observations. Shared physical coordinates must not be counted twice.
 The fit statistics also show **lnL + ln prior**: the data log likelihood plus
 the joint log prior, using the same priors and bounds as the optimizer. AIC and
 BIC use the data likelihood alone.
+Astrometry is listed per component: **Relative astrometry**, **Gaia astrometry**
+and **Hipparcos astrometry**. The relative row appears when relative astrometry is
+used in the fit; the Gaia and Hipparcos rows appear only when that dataset is
+loaded and used. If a component cannot be evaluated, the window notes
+"<name> statistics unavailable".
 Component parameter counts are nominal diagnostic counts rather than
 leverage-based effective degrees of freedom. GP/noise models complicate naive
 interpretations of reduced chi-squared and tests based on it.

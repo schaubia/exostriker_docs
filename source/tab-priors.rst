@@ -29,6 +29,12 @@ The range is intersected with the inclination **Bounds** and the two must
 overlap; the minimum must be below the maximum. Fits with an active Mix prior
 use the SciPy optimizer, see :doc:`fortran-optimization`.
 
+Gaussian priors on angular orbital parameters are wrapped on the 360-degree
+circle, so a prior centred near 0 or 360 degrees has no artificial edge. Angular
+limits that span exactly 360 degrees are treated as periodic.
+
+.. todo:: Confirm which parameters count as angular (angular_priors.py:12-17 marks packed columns 3, 4, 6 per planet, or 4, 6 in h/k/l mode; probably omega, M0 and Node / lambda and Node).
+
 .. todo:: Screenshot of **Limits and Priors → pl. N → Mix** not yet available.
 
 .. _gui-tab-tab_6:

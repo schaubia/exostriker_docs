@@ -40,6 +40,16 @@ GP param. → Transit GP
 
    Empty GUI placeholder, awaiting an author-provided real example. Enable the RV or transit GP separately; select a kernel, its parameters and Fit flags. The activity shortcut opens the joint RV/activity page.
 
+Several Transit GP kernels have **Link to RV GP** checkboxes next to their
+parameters: **SHO** (Q, omega), **dSHO** (dQ, Q0, P) and **Rot.** (time_sc, Per, fact).
+A ticked link enforces the same parameter value for the transit and RV GP, and it
+only takes effect when the RV GP and the transit GP use the same kernel. The linked
+RV GP parameter's value box and **Fit** checkbox are then disabled; its previous
+**Fit** choice comes back when you untick the link. The link choices are kept with
+the session.
+
+.. todo:: Screenshots of GP param. → Transit GP with the Link to RV GP checkboxes are not yet available.
+
 .. _gui-tab-tab_activity_joint_gp:
 
 GP param. → Joint act.+RV multi-dim. GP (experimental)

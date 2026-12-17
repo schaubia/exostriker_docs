@@ -9,6 +9,15 @@ planets and free-coordinate checkboxes. Initialize before interpreting a residua
 or component plot. Inspect **Stdout/Stderr** and **Fit statistics info** for an
 invalid likelihood, failed import, time coverage or backend rejection.
 
+Starting parameters are outside their limits
+--------------------------------------------
+
+Before an optimization, MCMC or nested-sampling run starts, the GUI checks that
+every free parameter of that run lies within its **Limits and Priors** bounds. If
+one does not, the run does not start: the status bar shows "Starting parameters
+are outside their limits." and an error dialog names the parameter, its value and
+the allowed range. Move the starting value inside the limits, or widen the limits.
+
 Times, units and geometry disagree
 ----------------------------------
 
