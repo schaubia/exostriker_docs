@@ -3,9 +3,16 @@ What's new
 
 Newest changes first. Each item links to the page that describes it.
 
-0.97.2 – 0.98.9: code changes documented since the 0.97.1 manual update
------------------------------------------------------------------------
+0.97.2 – 0.99.01: code changes documented since the 0.97.1 manual update
+------------------------------------------------------------------------
 
+* **0.99.01** – A starting-value check stops optimization and sampling runs when a free parameter is outside its limits and names the parameter. See :doc:`troubleshooting`.
+* **0.99.01** – Gaussian priors on angular parameters are wrapped on the circle, and angular limits spanning exactly 360 degrees are periodic. See :doc:`tab-priors`.
+* **0.99.01** – Fit statistics list **Relative astrometry**, **Gaia astrometry** and **Hipparcos astrometry** separately. See :doc:`otbfpu`.
+* **0.99.01** – A plain RV-only ``fit.fitting()`` with a **Mix** inclination prior now uses the established Fortran RV optimizers; the GUI fit sequence and ``fit.fit_native()`` still use SciPy. See :doc:`api` and :doc:`fortran-optimization`.
+* **0.99.01** – Transit GP kernels (SHO, dSHO, Rot.) have labelled **Link to RV GP** checkboxes; a link works when the RV and transit GP use the same kernel and disables the linked RV parameter. See :doc:`tab-gp`.
+* **0.99.0** – New ``fit.set_absolute_astrometry_planets()`` selects which planets contribute to the Hipparcos/Gaia astrometry. See :doc:`api`.
+* **0.99.0** – Relative astrometry x/y files in arcseconds are described with the header ``# relative_astrometry format=xy units=arcsec``. See :doc:`timing-astrometry`.
 * **0.98.9** – Astrometry plot options: the **O−C subpanel** checkbox is gone; an
   **O−C [mas]** panel is always shown with **plot RA/Dec**, now also for imaging.
   New **Show North / East (relative and absolute)**, **Imaging: lock aspect

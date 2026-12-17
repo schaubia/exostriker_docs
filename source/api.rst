@@ -70,6 +70,13 @@ Data import methods
    * - ``add_act_dataset(name, path, act_idset=0)``
      - Load an activity indicator.
 
+``fit.set_absolute_astrometry_planets(planets=None)`` selects which planets
+contribute an orbital signal to the Hipparcos/Gaia absolute astrometry, by
+one-based planet number. ``None`` includes all active companions; an empty list
+``[]`` keeps only the standard astrometric solution. RV, imaging and shared
+orbital parameters are unchanged. Call it before starting a new fit or sampling
+run. There is no GUI control for it.
+
 Some legacy import methods report a problem to stdout and return rather than
 raising. Verify that the intended slot is populated and inspect diagnostics.
 See :doc:`timing-astrometry` for units and depth conventions.
@@ -87,8 +94,11 @@ that returning means convergence.
 ``fit.fit_native(method=None, **options)`` optimizes supported joint Gaussian
 RV/LC/TTV/TDV configurations. ``'LM'`` and ``'Simplex'`` explicitly select methods;
 None uses configured stages. Set ``fit.init_fit=False`` for optimization.
-With an active **Mix** inclination prior, ``fit.fit_native()`` and ``fit.fitting()``
-route to SciPy automatically.
+With an active **Mix** inclination prior, ``fit.fit_native()`` and
+``fit.fitting_sequence()`` route to SciPy automatically. A plain RV-only
+``fit.fitting()`` call passes the Mix prior to the established Fortran RV
+optimizers; ``fit.fitting()`` with a GP, transit/TTV/astrometry data, fitted
+stellar parameters, mass parameterization or ``minimize_fortran=False`` uses SciPy.
 It returns the session, with results on ``fit.fit_results``:
 
 .. code-block:: python
