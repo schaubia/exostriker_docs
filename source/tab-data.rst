@@ -225,7 +225,7 @@ Astrometry → Hipparcos/Gaia
    :alt: Empty GUI placeholder with Astrometry → Hipparcos/Gaia open and brief numbered annotations.
    :width: 100%
 
-   Empty GUI placeholder, awaiting an author-provided real example. Import Hipparcos and/or Gaia data and select their independent Fit checkboxes. Unchecked missions do not contribute to the likelihood.
+   Empty GUI placeholder, awaiting an author-provided real example. Import Hipparcos and/or Gaia data and select their independent Fit checkboxes. Unchecked missions do not contribute to the likelihood. The **Fixed astrometric noise** box is described in :doc:`timing-astrometry`.
 
 .. _gui-tab-tab_36:
 

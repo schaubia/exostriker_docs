@@ -117,13 +117,25 @@ inclinations and shared jitter options. One shared orbital epoch is needed for
 joint physical models. More plot points improve display sampling, not integration
 accuracy. Test a smaller dynamical time step before trusting a timing solution.
 
+**Dyn. model interrupt [s]** (default 20) and **Kep. model interrupt [s]**
+(default 10) limit the time of N-body and Keplerian calculations, including each
+native joint fit stage. **Master time out [s]** (default 20; 0 disables it) is a
+wall-clock limit for a whole optimizer run started from the GUI; it does not
+apply to MCMC or nested sampling. Increase it for long fits (see
+:doc:`troubleshooting`).
+
+With coplanar inclinations in an **N-body** model, one reference planet keeps
+its inclination field and **Fit** box enabled. By default this is the planet
+with the shortest period, not necessarily Planet 1.
+
 **Fortran opt. (RV / Transit / TTV)** configures primary/secondary LM or Simplex
 stages and their run counts; zero runs skips a stage. The current joint Fortran
 optimizer maximizes normalized Gaussian likelihood for supported RV, photometry,
-timing, enabled duration/depth and relative (imaging) astrometry combinations. Its capabilities are broader
+timing, enabled duration/depth, relative (imaging) and Hipparcos/Gaia absolute
+astrometry combinations. Its capabilities are broader
 than some older RV-only tooltip wording. The LM and Simplex sub-tabs expose
 iteration/evaluation budgets, tolerances and step controls; see
-:doc:`fortran-optimization` for the defaults and their session persistence. Unsupported GP/absolute astrometry/GR/precession
+:doc:`fortran-optimization` for the defaults and their session persistence. Unsupported GP/GR/precession
 and other model combinations use the SciPy path in the GUI. See :doc:`rvtran`.
 
 **SciPyOp opt.** exposes Nelder–Mead, TNC, Powell, CG, BFGS, Newton-CG, L-BFGS-B,

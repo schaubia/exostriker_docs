@@ -77,6 +77,14 @@ the fit score and the observation counts used for AIC/BIC and statistics.
 Choices are saved with the session. New imports are enabled by default;
 older sessions initially retain all previously used absolute datasets.
 
+The **Fixed astrometric noise** box on **Astrometry → Hipparcos/Gaia** sets
+optional noise terms for each mission; they apply to all loaded datasets of
+that mission. **Error scale λ** multiplies the reported errors (default 1).
+**Jitter s [mas]** is added in quadrature (default 0). **Transit sT [mas]**,
+for Gaia only, is an offset shared within a transit, that is, by measurements
+with gaps of at most 0.2 days between consecutive times (default 0). These
+values are fixed: they are not optimized or sampled.
+
 The astrometric parameters are grouped under **Astrometric parameters**. The
 **Astrometric parametrisation** selector offers two radio buttons,
 **Standard** (selected by default) and **Cartesian**. The
@@ -89,9 +97,12 @@ Cartesian fits with Hipparcos, Gaia, or both, and that Standard fits ignore it.
    "Prepared for the upcoming ExTRA interface".
 
 Use **Astr.** or **RV+Astr.**, initialize and inspect absolute and imaging plots,
-then fit through the supported astrometric/SciPy path. The native joint fit
-includes relative (imaging) astrometry; fits that use Hipparcos/Gaia absolute
-astrometry are not supported natively and use the SciPy path. A zero-companion astrometric baseline
+then fit. With **Fortran (internal opt.)**, the native joint fit includes
+relative (imaging) astrometry and Hipparcos/Gaia absolute astrometry. Some
+settings are not supported natively and use the SciPy path, for example
+**Transit sT** above zero, the optional sky acceleration (:doc:`api`), the
+legacy astrometry backend, Gaussian processes, GR and apsidal precession (see
+:doc:`rvtran`). A zero-companion astrometric baseline
 can be useful before introducing orbital motion.
 
 Astrometry plot options (**Plot opt.**): **Show phased plots** folds RA/Dec

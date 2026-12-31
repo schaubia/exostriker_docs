@@ -14,6 +14,9 @@ The optional fourth column supplies the auxiliary airmass regressor. Dedicated
 FITS handling recognizes TESS light curves (SAP or PDC selection) and CHEOPS
 SCI_COR products. The TESS importer adds its mission epoch offset; do not add it
 a second time. Check the imported dates and flux/error scales in the inspector.
+For Kepler/K2 FITS files the time offset is read from the ``BJDREFI`` and
+``BJDREFF`` header keywords (default 2454833). If you imported such a file with
+an earlier version, import it again and check the dates.
 
 **Data options → detrend** opens the interactive detrending window. Inspect
 raw data, protect transits with an appropriate mask, select the wotan filter

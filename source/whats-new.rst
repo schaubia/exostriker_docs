@@ -3,9 +3,17 @@ What's new
 
 Newest changes first. Each item links to the page that describes it.
 
-0.97.2 – 0.99.01: code changes documented since the 0.97.1 manual update
-------------------------------------------------------------------------
+0.97.2 – 0.99.3: code changes documented since the 0.97.1 manual update
+-----------------------------------------------------------------------
 
+* **0.99.3** – The native joint Fortran fit also includes Hipparcos/Gaia absolute astrometry, and mixed dynamics (some planets N-body, others Keplerian) for RV and absolute astrometry. See :doc:`timing-astrometry`, :doc:`gui`, :doc:`rvtran` and :doc:`api`.
+* **0.99.3** – New **Fixed astrometric noise** box on **Astrometry → Hipparcos/Gaia** (error scale, jitter and Gaia transit noise; fixed, not fitted), and new ``fit.astrometry_backend`` / ``fit.ast_extras`` settings. See :doc:`timing-astrometry`, :doc:`tab-data` and :doc:`api`.
+* **0.99.3** – **Master time out [s]** stops a whole optimizer run after its wall-clock limit and keeps the previous fit; **Dyn./Kep. model interrupt [s]** also limit each native joint stage. See :doc:`gui`, :doc:`fortran-optimization` and :doc:`troubleshooting`.
+* **0.99.3** – Starting values outside an enabled Jeffreys prior get their own message; wider hard limits do not override the prior. See :doc:`troubleshooting`.
+* **0.99.3** – With coplanar inclinations the reference planet is by default the innermost one; new sessions use the ``standard`` Jacobi convention; coplanar or ``ttvfast`` N-body RV fits with a **Mix** prior use SciPy when the native joint fit supports the setup. See :doc:`gui`, :doc:`api` and :doc:`fortran-optimization`.
+* **0.99.3** – Timing-only fits use the orbital epoch (when not zero) as the element epoch. See :doc:`rvtran`.
+* **0.99.3** – **MAD** uncertainties are now the median absolute deviation. See :doc:`otbfpu`.
+* **0.99.3** – Kepler/K2 FITS light curves take their time offset from the ``BJDREFI``/``BJDREFF`` header keywords. See :doc:`transit`.
 * **0.99.01** – A starting-value check stops optimization and sampling runs when a free parameter is outside its limits and names the parameter. See :doc:`troubleshooting`.
 * **0.99.01** – Gaussian priors on angular parameters are wrapped on the circle, and angular limits spanning exactly 360 degrees are periodic. See :doc:`tab-priors`.
 * **0.99.01** – Fit statistics list **Relative astrometry**, **Gaia astrometry** and **Hipparcos astrometry** separately. See :doc:`otbfpu`.

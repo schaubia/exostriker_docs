@@ -2,8 +2,8 @@
 project = 'Exo-Striker'
 author = 'Exo-Striker contributors'
 copyright = '2026, Exo-Striker contributors'
-version = '0.99.01'
-release = '0.99.01'
+version = '0.99.3'
+release = '0.99.3'
 extensions = ['sphinx.ext.todo']
 master_doc = 'index'
 source_suffix = '.rst'

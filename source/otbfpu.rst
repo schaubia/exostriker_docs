@@ -89,7 +89,7 @@ Sampler controls at a glance
    * - Adopt parameter as
      - Chooses mean, median, mode, best-lnL or starting values to publish to the session. These summaries need not share the same likelihood.
    * - MAD / percentiles
-     - Chooses the displayed spread/interval convention. Record which was used and inspect asymmetric or wrapped distributions.
+     - Chooses the displayed spread/interval convention. Record which was used and inspect asymmetric or wrapped distributions. **MAD** is the raw median absolute deviation (no Gaussian scaling); before version 0.99.3 it was the mean absolute deviation about the mean.
    * - Static / Dynamic nested sampling
      - Fixed live-point allocation versus adaptive additional effort during a run.
    * - Dynesty bound / sampling options
