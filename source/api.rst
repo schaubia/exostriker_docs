@@ -45,6 +45,11 @@ helpers illustrate these distinctions. ``use_planet`` identifies active planets.
 Changing a displayed coordinate does not necessarily activate it in the chosen
 parameterization.
 
+New sessions set ``fit.native_jacobi_convention`` to ``"standard"`` (the other
+value is ``"ttvfast"``). With coplanar inclinations,
+``fit.coplanar_reference_planet`` holds the zero-based slot of the reference
+planet; if it is unset, the planet with the shortest period is used.
+
 Data import methods
 -------------------
 
@@ -77,6 +82,14 @@ one-based planet number. ``None`` includes all active companions; an empty list
 orbital parameters are unchanged. Call it before starting a new fit or sampling
 run. There is no GUI control for it.
 
+``fit.astrometry_backend`` is ``'native'`` (default) or ``'legacy'`` (ExTRA).
+``fit.ast_extras`` (default ``None``) holds optional settings and requires the
+native backend. Its ``noise`` key stores ``lambda``, ``s`` and ``sT`` for
+``hip`` and ``gaia``. Its ``acceleration`` key takes ``mode`` (``fixed``,
+``profile`` or ``marginal``), ``a``, ``sigma`` and ``t_ref`` (JD), with
+acceleration in mas/yr²; there is no GUI control for it. The ``nbody`` key
+requires a dynamical fit.
+
 Some legacy import methods report a problem to stdout and return rather than
 raising. Verify that the intended slot is populated and inspect diagnostics.
 See :doc:`timing-astrometry` for units and depth conventions.
@@ -92,12 +105,13 @@ enter a joint likelihood. Check ``flag`` and finite scores rather than assuming
 that returning means convergence.
 
 ``fit.fit_native(method=None, **options)`` optimizes supported joint Gaussian
-RV/LC/TTV/TDV configurations. ``'LM'`` and ``'Simplex'`` explicitly select methods;
+RV/LC/TTV/TDV and astrometry configurations. ``'LM'`` and ``'Simplex'`` explicitly select methods;
 None uses configured stages. Set ``fit.init_fit=False`` for optimization.
 With an active **Mix** inclination prior, ``fit.fit_native()`` and
 ``fit.fitting_sequence()`` route to SciPy automatically. A plain RV-only
 ``fit.fitting()`` call passes the Mix prior to the established Fortran RV
-optimizers; ``fit.fitting()`` with a GP, transit/TTV/astrometry data, fitted
+optimizers (except coplanar N-body fits and N-body fits with the ``ttvfast``
+Jacobi convention, which use SciPy when the native joint fit supports the setup); ``fit.fitting()`` with a GP, transit/TTV/astrometry data, fitted
 stellar parameters, mass parameterization or ``minimize_fortran=False`` uses SciPy.
 It returns the session, with results on ``fit.fit_results``:
 

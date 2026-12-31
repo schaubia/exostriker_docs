@@ -17,6 +17,22 @@ every free parameter of that run lies within its **Limits and Priors** bounds. I
 one does not, the run does not start: the status bar shows "Starting parameters
 are outside their limits." and an error dialog names the parameter, its value and
 the allowed range. Move the starting value inside the limits, or widen the limits.
+If the value is outside an enabled Jeffreys prior, the message says it is
+"outside the enabled Jeffreys prior support". Widening the hard limits does not
+override the prior: open the **Jeffreys** tab under **Limits and Priors** and
+adjust or disable it, or choose a starting value inside its range.
+
+A fit stops at a time limit
+---------------------------
+
+"Master fit timeout reached (N s). The calculation was stopped; the previous fit
+is retained." means the run exceeded **Master time out [s]** (**Model opt. →
+Models → RV Model**, default 20). Increase it, or set 0 to disable it.
+
+"Native fit timeout reached; returning the best valid solution found so far."
+means a native joint stage reached its time limit; increase **Kep. model
+interrupt [s]** or **Dyn. model interrupt [s]** and, if needed, the master time
+out.
 
 Times, units and geometry disagree
 ----------------------------------
@@ -45,6 +61,9 @@ available for native extension builds. On headless Linux, Qt offscreen capture
 can use ``QT_QPA_PLATFORM=offscreen``; a desktop launch still requires a functioning
 Qt platform/display environment. Use writable cache directories if Matplotlib,
 Numba or Jupyter reports cache/config permissions.
+
+If you see the error "Rebuild SWIFT for Cartesian initial states", run the
+command shown in the message.
 
 For a numerical-only script, avoid importing ``exostriker.gui``. For a canceled
 main-window calculation wait for process cleanup; the starting session is

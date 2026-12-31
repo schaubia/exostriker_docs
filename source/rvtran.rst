@@ -17,11 +17,22 @@ It maximizes normalized Gaussian log likelihood, including free-jitter
 log-variance terms, plus enabled Gaussian/Jeffreys log-prior densities. See
 :doc:`fortran-optimization` for MAP scores and local uncertainty diagnostics.
 
-GPs, astrometry, GR, mixed dynamical subsets, apsidal precession, stability
-penalties and independent transit-time shifts require the other supported paths;
+GPs, GR, apsidal precession, stability penalties, independent transit-time
+shifts and some astrometry and mixed-dynamics setups (see the note below)
+require the other supported paths;
 the GUI uses SciPy for unsupported native joint optimization. An explicit
 ``fit.fit_native(...)`` call raises an error for unsupported configurations.
 Do not assume a native call silently drops the unsupported component.
+
+.. note::
+   Since version 0.99.3 the native joint fit also includes Hipparcos/Gaia
+   absolute astrometry. It also supports mixed dynamics (some planets N-body,
+   others Keplerian) for RV and absolute astrometry, but not with transits,
+   timing, relative imaging astrometry or the mass parameterization. Optional
+   astrometric acceleration, Gaia transit noise (sT above zero) and the legacy
+   astrometry backend still use the other paths. Joint N-body transit or timing
+   fits with GR, apsidal precession or mixed dynamics now stop with an error in
+   the joint inference setup.
 
 SciPy optimization, MCMC and nested sampling have a separate automatic
 RV/photometry likelihood selector. ``fit.transit_likelihood_backend`` accepts
@@ -49,6 +60,11 @@ the published epoch. In N-body models the physical trajectory fixes geometry
 and stellar radius; an independent scaled axis is not another free orbital
 coordinate. Shared density, limb darkening, coplanarity and jitter coordinates
 are deduplicated in the native free vector.
+
+.. note::
+   Since version 0.99.3, a timing-only fit uses the orbital epoch as the element
+   epoch when it is not zero; the timing search start is used only when the
+   epoch is zero.
 
 Use an epoch before the first required timing event and an end after the last
 observation. Event numbering can change if a conjunction crosses the search

@@ -1,8 +1,8 @@
 Maintaining this manual
 =======================
 
-This update was checked against the local source on 17 December 2026 (package
-metadata 0.99.01). The application source and the manual are separate Git
+This update was checked against the local source on 31 December 2026 (package
+metadata 0.99.3). The application source and the manual are separate Git
 repositories. Documentation updates do not deploy to Read the Docs until the
 manual repository's hosting integration builds the updated branch.
 

@@ -101,6 +101,10 @@ Inspect native joint convergence/covariance diagnostics and verify stability of
 the solution when changing numerical settings. See :doc:`otbfpu` for uncertainty
 interpretation and :doc:`rvtran` for the supported components of each backend.
 
+A native joint stage is also limited by **Dyn. model interrupt [s]** or
+**Kep. model interrupt [s]**. When the limit is reached it prints "Native fit
+timeout reached; returning the best valid solution found so far."
+
 Python configuration
 --------------------
 
@@ -156,7 +160,9 @@ optimizer and prints ``Mix inclination prior: using SciPy posterior
 optimization.`` Calling ``JointFitProblem.solve`` directly with such a prior
 and any method other than ``'evaluate'`` raises ``Mix inclination priors require SciPy; use session.fitting() or
 session.fit_native() for automatic routing.`` The established Fortran RV
-optimizers used by a plain RV-only ``fit.fitting()`` call accept the Mix prior;
+optimizers used by a plain RV-only ``fit.fitting()`` call accept the Mix prior
+(except coplanar N-body fits and N-body fits with the ``ttvfast`` Jacobi
+convention, which use SciPy when the native joint fit supports the setup);
 only one prior family per inclination may be selected, otherwise the fit stops
 with "Planet N inclination: select only one prior family." The Mix range must satisfy
 0 <= minimum < maximum <= 180 degrees and must overlap the inclination bounds;
